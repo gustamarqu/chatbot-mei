@@ -30,10 +30,10 @@ ISENCAO = (
 # Carregamento (uma vez por servidor)
 # ---------------------------------------------------------------------------
 @st.cache_resource(show_spinner=False)
-def obter_motor(_progresso=None):
+def obter_motor():
     from mei_bot.pipeline import carregar_motor
 
-    return carregar_motor(progresso=_progresso)
+    return carregar_motor()
 
 
 def preparar_motor():
@@ -44,15 +44,8 @@ def preparar_motor():
         )
         st.stop()
     try:
-        with st.status("Preparando os documentos (só na primeira vez)...", expanded=True) as status:
-            barra = st.progress(0.0, text="Lendo os PDFs e carregando o modelo de busca")
-
-            def progresso(feito: int, total: int) -> None:
-                barra.progress(feito / total, text=f"Indexando trechos: {feito} de {total}")
-
-            motor = obter_motor(progresso)
-            status.update(label="Documentos prontos", state="complete", expanded=False)
-        return motor
+        with st.spinner("Preparando os documentos e o modelo de busca..."):
+            return obter_motor()
     except Exception as erro:
         log.exception("Falha ao iniciar o motor")
         st.error(f"Não foi possível iniciar o assistente: {erro}")
