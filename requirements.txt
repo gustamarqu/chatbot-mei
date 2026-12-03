@@ -1,0 +1,15 @@
+# Interface
+streamlit>=1.40,<2
+
+# Leitura dos PDFs
+pypdf>=5.0
+
+# RAG
+langchain-core>=0.3
+langchain-chroma>=0.2
+langchain-huggingface>=0.1
+langchain-groq>=0.2
+sentence-transformers>=3.0
+
+# Configuração
+python-dotenv>=1.0
